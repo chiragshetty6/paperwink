@@ -7,13 +7,14 @@
   <meta name="description" content="Upload your resume or build one from scratch. Edit, check plain text and download a single-column PDF or Word document right in your browser.">
   <meta name="theme-color" content="#f7f8ff">
   <link rel="icon" type="image/svg+xml" href="art/mark.svg">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
 <header class="mast"><div class="nav">
   <a href="#home" id="logo" class="brand" aria-label="Paperwink home"><img src="art/mark.svg" alt="">Paperwink</a>
-  <nav><button data-action="help" class="help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
+  <nav><label class="theme-control"><span aria-hidden="true">◐</span><select id="themeMode" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><button data-action="help" class="help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
     <button data-action="drafts" class="btn small"><span data-icon="folder"></span>My resumes</button></nav>
 </div></header>
 <main id="home">

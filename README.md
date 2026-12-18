@@ -1,5 +1,7 @@
 # Paperwink
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Paperwink-4552ED?style=for-the-badge&logo=vercel&logoColor=white)](https://paperwink.vercel.app/)
+
 A browser-based resume editor with a guided builder and an importer. It creates single-column resumes with standard section titles and real text. The app runs without a database or API key.
 
 ## Run on Windows
@@ -12,6 +14,8 @@ A browser-based resume editor with a guided builder and an importer. It creates 
 On macOS or Linux, run `python3 run.py` from this folder. On Windows you can also run `py -3 run.py`. A local HTTP server allows the PDF worker and JavaScript modules to load. Opening the HTML file directly from the file manager will prevent those features from working.
 
 ## Use Paperwink
+
+Choose System, Light or Dark in the header. System follows your device automatically, and your choice is remembered in this browser. Resume previews and downloads keep their original document colors.
 
 - **Upload resume** accepts a text-based PDF, DOCX or UTF-8 TXT file up to 10 MB. Paste text if your resume is a scan. The importer recognizes common English headings, links and contact details. It normalizes the section order and preserves the source text for review. Fill in the optional questions or choose **Skip all**.
 - **Start building** asks for a name and email, then walks through profile, work, education, projects and extra sections. Leave sections blank to omit them. Use one line per accomplishment for work and projects.
