@@ -1,10 +1,10 @@
 // One document model feeds the editor, plain text, preview, Word and PDF.
 export const sections = {
   summary: 'Professional Summary',
-  skills: 'Skills',
+  skills: 'Technical Skills',
   experience: 'Work Experience',
-  education: 'Education',
   projects: 'Projects',
+  education: 'Education',
 }
 export const emptyItem = () => ({ title: '', place: '', date: '', details: '' })
 export function blank() {
@@ -23,7 +23,7 @@ export function blank() {
     extra: [],
     imported: {},
     origin: 'new',
-    layout: 'Modern',
+    layout: 'Classic',
     compact: false,
   }
 }
@@ -265,7 +265,8 @@ export function rows(d) {
     if (list.length || d.imported[key]?.trim()) add('heading', title)
     body(d.imported[key], false, true)
     for (const item of list) {
-      add('entry', join([item.title, item.place, item.date]))
+      add('entry', item.title)
+      add('body', join([item.place, item.date]))
       body(item.details, key !== 'education')
     }
   }
