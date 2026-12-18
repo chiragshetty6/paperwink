@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paperwink — ATS-friendly resume builder</title>
+  <meta name="description" content="Upload your resume or build one from scratch. Edit, check plain text and download a single-column PDF or Word document right in your browser.">
+  <meta name="theme-color" content="#f7f8ff">
+  <link rel="icon" type="image/svg+xml" href="art/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="nav">
+  <a href="#home" id="logo" class="brand" aria-label="Paperwink home"><img src="art/mark.svg" alt="">Paperwink</a>
+  <nav><button data-action="help" class="help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
+    <button data-action="drafts" class="btn small"><span data-icon="folder"></span>My resumes</button></nav>
+</div></header>
+<main id="home">
+  <div class="hero">
+    <img class="plane" src="art/plane.svg" alt="">
+    <svg class="stars" viewBox="0 0 84 80" aria-hidden="true" fill="#ffda61" stroke="#171e39" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M33 8q3 25 24 28-22 4-24 29-4-25-25-29Q29 33 33 8Z"/>
+      <path d="M65 45q1 13 13 16-12 2-13 15-2-13-13-15 11-3 13-16Z" fill="#a0acff"/>
+    </svg>
+    <h1>Your resume, <em>refined.<svg viewBox="0 0 264 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C64 0 185-1 259 9 162 6 97 10 68 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.7"/></svg></em></h1>
+    <p>Create an ATS-friendly resume that’s easy to scan and easy to read.</p>
+  </div>
+  <div class="choices">
+    <section class="choice" id="importChoice">
+      <img src="art/upload.svg" alt="">
+      <h2>Upgrade my resume</h2>
+      <p>Upload your current resume and turn it into a clean, ATS-friendly format.</p>
+      <button data-action="upload" class="btn primary"><span data-icon="upload"></span>Upload resume</button>
+    </section>
+    <section class="choice" id="newChoice">
+      <img src="art/write.svg" alt="">
+      <h2>Build from scratch</h2>
+      <p>Answer a few guided questions and watch your resume take shape.</p>
+      <button data-action="new" class="btn outline"><span data-icon="pen"></span>Start building</button>
+    </section>
+  </div>
+  <div class="footline">
+    <span><span data-icon="lock"></span>Your files stay on this device</span>
+    <button data-action="sample"><span data-icon="eye"></span>View sample resume</button>
+  </div>
+</main>
+<main id="studio" hidden></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript to import, edit and export your resume locally.</noscript>
+</body></html>
