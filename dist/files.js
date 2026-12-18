@@ -201,13 +201,13 @@ export async function extract(file) {
 }
 export const pageSize = [595.28, 841.89]
 const styles = {
-  name: [23, 1, 0],
-  role: [12.5, 1, 1],
+  name: [21, 1, 0],
+  role: [11, 0, 2],
   contact: [10, 0, 1],
-  heading: [11.5, 1, 11],
+  heading: [11.5, 1, 12],
   entry: [11, 1, 5],
-  body: [10.75, 0, 2],
-  bullet: [10.75, 0, 2],
+  body: [11, 0, 1],
+  bullet: [11, 0, 2],
 }
 function styled(d) {
   return rows(d).map(({ type, text }) => {
@@ -221,6 +221,7 @@ function styled(d) {
       before: space * (d.compact ? 0.65 : 1),
       color: ['heading', 'role'].includes(type) ? accent : '171D2B',
       indent: type === 'bullet' ? 12 : 0,
+      center: ['name', 'role', 'contact'].includes(type),
     }
   })
 }
@@ -263,7 +264,7 @@ export function layout(d, measure) {
         before = 0
       }
       y += before
-      pages.at(-1).push({ ...row, text, y: y + row.size, x: margin + (i ? row.indent : 0) })
+      pages.at(-1).push({ ...row, text, y: y + row.size, x: row.center ? Math.max(margin, (W - measure(text, row)) / 2) : margin + (i ? row.indent : 0) })
       y += leading
     }
   }
@@ -291,6 +292,7 @@ export async function makeWord(d, Zip) {
       const keep = ['name', 'role', 'heading', 'entry'].includes(r.type) ? '<w:keepNext/>' : ''
       const indent = r.indent ? '<w:ind w:left="240" w:hanging="240"/>' : ''
       const outline = r.type === 'heading' ? '<w:outlineLvl w:val="0"/>' : ''
+      const align = r.center ? '<w:jc w:val="center"/>' : ''
       const spacing =
         '<w:spacing w:before="' +
         Math.round(r.before * 20) +
@@ -302,6 +304,7 @@ export async function makeWord(d, Zip) {
         keep +
         spacing +
         indent +
+        align +
         outline +
         '</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>' +
         (r.bold ? '<w:b/>' : '') +
